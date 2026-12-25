@@ -324,6 +324,7 @@
           <article class="timeline-item card">
             <div class="timeline-meta">
               <span class="timeline-date">September 2025 – Present</span>
+              <span class="timeline-score">CGPA: 8.61 / 10 (First Year)</span>
             </div>
             <h3>Master of Computer Applications (MCA)</h3>
             <p class="timeline-inst">
@@ -334,30 +335,11 @@
           <article class="timeline-item card">
             <div class="timeline-meta">
               <span class="timeline-date">August 2022 – June 2025</span>
+              <span class="timeline-score">CGPA: 8.18 / 10 (up to 6th Sem)</span>
             </div>
             <h3>Bachelor of Computer Applications (BCA)</h3>
             <p class="timeline-inst">
               Government Holkar (Model, Autonomous) Science College, Indore (M.P.)
-            </p>
-          </article>
-
-          <article class="timeline-item card">
-            <div class="timeline-meta">
-              <span class="timeline-date">March 2020 – March 2021</span>
-            </div>
-            <h3>Intermediate Education (Class XII)</h3>
-            <p class="timeline-inst">
-              City Montessori H.S. School, Morena (MPBSE)
-            </p>
-          </article>
-
-          <article class="timeline-item card">
-            <div class="timeline-meta">
-              <span class="timeline-date">March 2018 – March 2019</span>
-            </div>
-            <h3>SSC (Class X)</h3>
-            <p class="timeline-inst">
-              St. Mary's School, Morena, M.P.
             </p>
           </article>
         </div>
@@ -416,10 +398,10 @@
               <label for="senderMessage">Message</label>
               <textarea id="senderMessage" name="message" rows="4" placeholder="Hi Nishant, I came across your portfolio..." required></textarea>
             </div>
-            <button type="submit" class="btn btn-primary full-width">
-              Open in Email Client
+            <button type="submit" class="btn btn-primary full-width" id="submitBtn">
+              Send Message
             </button>
-            <p class="form-note">Opens your default email client addressed to nishantgoyal034@gmail.com.</p>
+            <p class="form-note" id="formStatus" role="status" aria-live="polite"></p>
           </form>
         </div>
       </div>

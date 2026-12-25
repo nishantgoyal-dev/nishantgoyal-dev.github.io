@@ -50,17 +50,61 @@ document.querySelectorAll(".copy-email-btn").forEach((btn) => {
   });
 });
 
-// Static-friendly mailto form handler
+// Google Forms submission handler (no email client required)
+const GOOGLE_FORM_URL =
+  "https://docs.google.com/forms/d/e/1FAIpQLSd1XvDCVHp96SKsqExdJbSorh39Fwwjv_RETXGBBD2f_O2hsw/formResponse";
+
 const contactForm = document.getElementById("contactForm");
-contactForm?.addEventListener("submit", (e) => {
+const submitBtn = document.getElementById("submitBtn");
+const formStatus = document.getElementById("formStatus");
+
+contactForm?.addEventListener("submit", async (e) => {
   e.preventDefault();
+
   const name = document.getElementById("senderName").value.trim();
   const subject = document.getElementById("senderSubject").value.trim();
   const message = document.getElementById("senderMessage").value.trim();
 
-  const fullBody = `Hi Nishant,\n\n${message}\n\nBest regards,\n${name}`;
-  const mailtoUrl = `mailto:nishantgoyal034@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(fullBody)}`;
-  window.location.href = mailtoUrl;
+  if (!name || !subject || !message) return;
+
+  const formData = new URLSearchParams();
+  formData.append("entry.144584918", name);
+  formData.append("entry.1172974570", subject);
+  formData.append("entry.436126539", message);
+
+  if (submitBtn) {
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Sending...";
+  }
+  if (formStatus) {
+    formStatus.className = "form-note";
+    formStatus.textContent = "Sending your message...";
+  }
+
+  try {
+    await fetch(GOOGLE_FORM_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: formData.toString(),
+    });
+
+    contactForm.reset();
+    if (formStatus) {
+      formStatus.className = "form-note success";
+      formStatus.textContent = "Message sent! Thanks for reaching out.";
+    }
+  } catch {
+    if (formStatus) {
+      formStatus.className = "form-note error";
+      formStatus.textContent = "Could not send right now. Please try again or email nishantgoyal034@gmail.com.";
+    }
+  } finally {
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Send Message";
+    }
+  }
 });
 
 // Footer year

@@ -777,6 +777,21 @@ body {
   text-align: center;
 }
 
+.form-note.success {
+  color: #10b981;
+  font-weight: 500;
+}
+
+.form-note.error {
+  color: #ef4444;
+  font-weight: 500;
+}
+
+.btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
 /* Footer */
 .site-footer {
   border-top: 1px solid var(--border);
