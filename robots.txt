@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nishantgoyal-dev.github.io/sitemap.xml
